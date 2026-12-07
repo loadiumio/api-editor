@@ -6,7 +6,7 @@ on:
 
 env:
   AWS_REGION: eu-west-1
-  AWS_S3_BUCKET: tf-loadiumio
+  AWS_S3_BUCKET: api-editor-project
 
 jobs:
   test:
@@ -48,8 +48,11 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY_TEST }}
           aws-region: ${{ env.AWS_REGION }}
 
-
-      - name: Push to S3
+      - name: Copy to S3 for web-react project
         run: |
-          aws s3 sync packages/hoppscotch-selfhost-web/dist s3://${{ env.AWS_S3_BUCKET }}/api-editor/
-          aws cloudfront create-invalidation --distribution-id ${{secrets.AWS_LANDING_CLOUDFRONT_ID_TEST}} --paths "/*"
+          aws s3 cp packages/hoppscotch-selfhost-web/dist s3://${{ env.AWS_S3_BUCKET }}/api-editor/
+
+      # - name: Push to S3
+      #   run: |
+      #     aws s3 sync packages/hoppscotch-selfhost-web/dist s3://${{ env.AWS_S3_BUCKET }}/api-editor/
+      #     aws cloudfront create-invalidation --distribution-id ${{secrets.AWS_LANDING_CLOUDFRONT_ID_TEST}} --paths "/*"
